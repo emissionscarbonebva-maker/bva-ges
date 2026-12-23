@@ -1071,32 +1071,6 @@ function kpi_toRGBA(rgb, a = 1) {
  *    → Version simplifiée adaptée à la homepage
  ***************************************************************/
 function kpi_parseCSV(url, callback) {
-
-    console.log("Chargement KPI :", url);
-
-    fetch(url)
-        .then(response => {
-
-            console.log(
-                "Réponse CSV :",
-                url,
-                response.status
-            );
-
-            if (!response.ok) {
-                throw new Error(
-                    "Erreur HTTP " + response.status
-                );
-            }
-
-            return response.text();
-        })
-        .then(text => {
-
-            const lines = text
- 
- 
-/****** function kpi_parseCSV(url, callback) {
     fetch(url)
         .then(r => r.text())
         .then(text => {
@@ -1117,7 +1091,6 @@ function kpi_parseCSV(url, callback) {
             callback(rows, headers);
         });
 }   
-***/
 
 /***************************************************************
  * 🔧 3. kpi_DisplayName()
