@@ -3571,20 +3571,6 @@ buildDestinationChart();
                 minimumFractionDigits: 1,
                 maximumFractionDigits: 1
             }) + " %";
-
-        if (total) {
-            const lastDate = new Date(
-                fleetData[total - 1].date + "T12:00:00"
-            );
-
-            document.getElementById("fleetNGPeriod").textContent =
-                `Du 1er janvier ${DATA_YEAR} au ` +
-                lastDate.toLocaleDateString("fr-FR", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                });
-        }
     }
 
     // ========================================================
@@ -3945,15 +3931,12 @@ const totals = labels.map((period, index) => {
     })
 
     .catch(error => {
-
         console.error(
             "Erreur chargement flotte :",
             error
         );
 
-        document.getElementById("fleetNGPeriod").textContent =
-            "Données indisponibles";
-    });
+});
 
 })();
 
