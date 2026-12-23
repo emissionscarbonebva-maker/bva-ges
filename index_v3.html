@@ -1657,6 +1657,66 @@ kpi_parseCSV(`${DATA_PATH}EXPORT_yearly_total.csv`, (rows, headers) => {
             }
         });
 
+// ======================================================
+// AJOUT DE LA TRAJECTOIRE PCAET AU GRAPHIQUE KPI 3
+// ======================================================
+
+kpi_parseCSV(`${DATA_PATH}EXPORT_pcaet_all.csv`, (rows) => {
+
+    // Association année / objectif PCAET
+    const pcaetMap = new Map();
+
+    rows.forEach(r => {
+
+        const year = Number(r["année"] || r["\uFEFFannée"]);
+        const value = _kpi_toNumberSmart(r.pcaet);
+
+        if (Number.isFinite(year) && year > 0 &&
+            r.pcaet !== undefined && r.pcaet !== "") {
+            pcaetMap.set(year, value);
+        }
+
+    });
+
+    // Valeurs PCAET correspondant aux années du graphique
+    const pcaetValues = years.map(year =>
+        pcaetMap.has(year) ? pcaetMap.get(year) : null
+    );
+
+    // Ajout de la courbe au graphique existant
+    window._chartKPI3.data.datasets.push({
+
+        type: "line",
+
+        label: "Trajectoire PCAET du Beauvaisis (t éq CO₂)",
+
+        data: pcaetValues,
+
+        borderColor: "#d32f2f",
+
+        backgroundColor: "transparent",
+
+        borderWidth: 3,
+
+        borderDash: [6, 4],
+
+        pointRadius: 4,
+
+        pointHoverRadius: 6,
+
+        tension: 0,
+
+        fill: false,
+
+        spanGaps: false
+
+    });
+
+    // Actualisation du graphique
+    window._chartKPI3.update();
+
+});
+ 
         /***********************************************************
          * 5. Texte explicatif dynamique
          ***********************************************************/
