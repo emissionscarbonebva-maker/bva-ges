@@ -1195,7 +1195,7 @@ function kpi_formatTonsFR(n) {
  ***************************************************************/
 document.addEventListener("DOMContentLoaded", () => {
 
-    fetch("data/EXPORT_update_time.csv")
+    fetch(`${DATA_PATH}EXPORT_update_time.csv`)
         .then(r => r.text())
         .then(text => {
             const lines = text.trim().split(/\r?\n/);
@@ -1237,7 +1237,7 @@ document.addEventListener("DOMContentLoaded", () => {
  *  KPI 2 : Gros total cumulé 2026
  *  KPI 4 : Barre verte = capacité annuelle des puits carbone
  *  ------------------------------------------------------------
- *  Source CSV : ./data/EXPORT_cumul_scopes.csv
+ *  Source CSV : ./data_YYYY/EXPORT_cumul_scopes.csv
  ***************************************************************/
 
 kpi_parseCSV(`${DATA_PATH}EXPORT_cumul_scopes.csv`, (rows, headers) => {
