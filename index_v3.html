@@ -1240,7 +1240,7 @@ document.addEventListener("DOMContentLoaded", () => {
  *  Source CSV : ./data/EXPORT_cumul_scopes.csv
  ***************************************************************/
 
-kpi_parseCSV("${DATA_PATH}EXPORT_cumul_scopes.csv", (rows, headers) => {
+kpi_parseCSV(`${DATA_PATH}EXPORT_cumul_scopes.csv`, (rows, headers) => {
 
         /***********************************************************
          * 1. Identification des colonnes CSV
@@ -1493,7 +1493,7 @@ options: {
  *          “Location based (scope 1 & 2)” vs “Aéronefs”
  ***************************************************************/
 
-kpi_parseCSV("${DATA_PATH}EXPORT_yearly_total.csv", (rows, headers) => {
+kpi_parseCSV(`${DATA_PATH}EXPORT_yearly_total.csv`, (rows, headers) => {
 
         /***********************************************************
          * 1. Identifier les colonnes
@@ -1940,7 +1940,7 @@ function loadPCAET(dates, pcaet, bvaCumul) {
 // CHARGEMENT DES DONNÉES PCAET DEPUIS LE CSV
 // ======================================================
 
-parseCSV('${DATA_PATH}EXPORT_pcaet.csv', function(rows) {
+parseCSV(`${DATA_PATH}EXPORT_pcaet.csv`, function(rows) {
 
     // Nettoyage et classement chronologique
     const data = rows
@@ -1987,12 +1987,12 @@ let mvtsDaily = null;
 let mvtsAnnual = null;
 
 // Charger données quotidiennes
-parseCSV('${DATA_PATH}EXPORT_daily_scopes.csv', rows => {
+parseCSV(`${DATA_PATH}EXPORT_daily_scopes.csv`, rows => {
     mvtsDaily = rows;
 });
 
 // Charger données annuelles
-parseCSV('${DATA_PATH}EXPORT_yearly_total.csv', rows => {
+parseCSV(`${DATA_PATH}EXPORT_yearly_total.csv`, rows => {
     mvtsAnnual = rows.filter(r => r.année && r.mvt_total && r.emissions_totales);
 });
 
@@ -2180,7 +2180,7 @@ setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
 
  
   /* ====== 1. Émissions journalières par scope ====== */
-  parseCSV('${DATA_PATH}EXPORT_daily_scopes.csv', (data,headers) => {
+  parseCSV(`${DATA_PATH}EXPORT_daily_scopes.csv`, (data,headers) => {
     data.sort((a,b) => new Date(a[headers[0]]) - new Date(b[headers[0]]));
 
     let chartDailyInstance = null;
@@ -2322,7 +2322,7 @@ setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
 
  
   /* ====== 2. Cumul annuel par scope ====== */
-  parseCSV('${DATA_PATH}EXPORT_cumul_scopes.csv', (data,headers) => {
+  parseCSV(`${DATA_PATH}EXPORT_cumul_scopes.csv`, (data,headers) => {
     if(!data || data.length === 0) return;
 
     headers = headers.map(h => h.replace(/\uFEFF/g,'').trim());
@@ -2458,7 +2458,7 @@ setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
   });
 
   /* ====== 3. Émissions par compagnie ====== */
-  parseCSV('${DATA_PATH}EXPORT_daily_airlines.csv', (dataRaw) => {
+  parseCSV(`${DATA_PATH}EXPORT_daily_airlines.csv`, (dataRaw) => {
     const data = dataRaw.map(r => ({
       date: r.date,
       compagnie: String(r.compagnie ?? '').trim(),
@@ -2634,7 +2634,7 @@ setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
   });
 
   /* ====== 4. Rotations par compagnie ====== */
-  parseCSV('${DATA_PATH}EXPORT_daily_airlines.csv', (data) => {
+  parseCSV(`${DATA_PATH}EXPORT_daily_airlines.csv`, (data) => {
     let chartRotationsInstance = null;
 
     function buildChartRotations(period, data) {
@@ -3021,8 +3021,8 @@ document.getElementById("coreNightSummary").innerHTML = `
 }
 /* Fin partie horaire */
  
-  parseCSV('${DATA_PATH}EXPORT_departures_YTD.csv', function (departures) {
-    parseCSV('${DATA_PATH}EXPORT_arrivals_YTD.csv', function (arrivals) {
+  parseCSV(`${DATA_PATH}EXPORT_departures_YTD.csv`, function (departures) {
+    parseCSV(`${DATA_PATH}EXPORT_arrivals_YTD.csv`, function (arrivals) {
 
       const destinationMap = {};
       let totalEmissions = 0;
@@ -3548,13 +3548,13 @@ document.getElementById("coreNightSummary").innerHTML = `
   `;
   document.head.appendChild(style);
 
-parseCSV('${DATA_PATH}EXPORT_departures_YTD.csv', function(data){
+parseCSV(`${DATA_PATH}EXPORT_departures_YTD.csv`, function(data){
   departuresData = data;
   createTable("tableDepartures", data);
   buildNightTables();
 });
 
-parseCSV('${DATA_PATH}EXPORT_arrivals_YTD.csv', function(data){
+parseCSV(`${DATA_PATH}EXPORT_arrivals_YTD.csv`, function(data){
   arrivalsData = data;
   createTable("tableArrivals", data);
   buildNightTables();
