@@ -2533,7 +2533,7 @@ document.getElementById("coreNightSummary").innerHTML = `
       const lower = header.toLowerCase();
       if(lower.includes("date")) return formatDateFR(value);
       if(lower.includes("distance")) return formatDistance(value);
-      if(lower.includes("emission")) return formatEmission(value);
+      if(lower.includes("emission") || lower.includes("ges_pax")) return formatEmission(value);
       return value;
     }
 
@@ -2553,7 +2553,7 @@ document.getElementById("coreNightSummary").innerHTML = `
       const label = displayName(h);
       html += '<th class="'+(i===0?'sticky-col':'')+' filtered-header" data-header="'+h+'">';
       html += '<div style="display:flex; justify-content:space-between; align-items:center;">';
-        if (h === "emissions_pax") {
+        if (h === "ges_pax") {
          html += '<span style="white-space:normal; text-align:center; line-height:1.3;">';
          html += 'Emissions GES par<br>';
          html += 'passager par vol<br>';
@@ -2663,12 +2663,8 @@ document.getElementById("coreNightSummary").innerHTML = `
       let total = 0;
 
       sourceData.forEach(row => {
-        headers.forEach(h => {
-          if(h.toLowerCase().includes("emission")){
-            const n = parseFloat(String(row[h]).replace(',','.'));
-            if(!isNaN(n)) total += n;
-          }
-        });
+        const n = parseFloat(String(row["emissions"]).replace(',','.'));
+          if(!isNaN(n)) total += n;
       });
 
       totalRow.innerHTML = "";
@@ -2676,7 +2672,7 @@ document.getElementById("coreNightSummary").innerHTML = `
         const td = document.createElement("td");
         if(i===0){
           td.innerHTML = "<strong>TOTAL</strong>";
-        } else if(h.toLowerCase().includes("emission")){
+        } else if(h === "emissions"){
           td.className = "center";
           td.innerHTML = "<strong>"+total.toLocaleString('fr-FR', { minimumFractionDigits:2, maximumFractionDigits:2 })+"</strong>";
         }
