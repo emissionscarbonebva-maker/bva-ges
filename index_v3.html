@@ -1008,13 +1008,6 @@ document.addEventListener("DOMContentLoaded", function(){
       b.textContent = label;
       b.dataset.value = value;
       b.className = "btn-period";
-      Object.assign(b.style, {
-        padding: "6px 10px",
-        border: "1px solid #cbd5e1",
-        borderRadius: "6px",
-        background: "#f8fafc",
-        cursor: "pointer"
-      });
       b.addEventListener("click", () => {
         setActive(value);
         localStorage.setItem(`agg_${canvasId}`, value);
@@ -1034,20 +1027,20 @@ document.addEventListener("DOMContentLoaded", function(){
 
     canvas.parentElement.insertBefore(holder, canvas);
 
-    function setActive(val) {
-      [btnDay, btnWeek, btnMonth].forEach(b => {
-        b.style.background = (b.dataset.value === val) ? "#e2e8f0" : "#f8fafc";
-        b.style.borderColor = (b.dataset.value === val) ? "#94a3b8" : "#cbd5e1";
-        b.style.fontWeight = (b.dataset.value === val) ? "600" : "500";
-      });
-      canvas._periodControls.value = val;
-    }
-
-    canvas._periodControls = { setActive, value: "day" };
-    const saved = localStorage.getItem(`agg_${canvasId}`) || "day";
-    setActive(saved);
-    return saved;
-  }
+   function setActive(val) {
+       [btnDay, btnWeek, btnMonth].forEach(b => {
+           b.classList.toggle(
+               "active",
+               b.dataset.value === val
+           );
+       });
+       canvas._periodControls.value = val;
+     }
+       canvas._periodControls = { setActive, value: "day" };
+       const saved = localStorage.getItem(`agg_${canvasId}`) || "day";
+       setActive(saved);
+       return saved;
+     }
 
 /* ====== Contrôles Daily / Annual pour Mvts vs GES ====== */
 function ensureMvtsGesControls(canvasId, onChange) {
