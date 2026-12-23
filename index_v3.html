@@ -2146,30 +2146,31 @@ parseCSV(`${DATA_PATH}EXPORT_pcaet.csv`, function(rows) {
 let mvtsDaily = null;
 let mvtsAnnual = null;
 
-// Charger données quotidiennes
+let mvtsDailyLoaded = false;
+let mvtsAnnualLoaded = false;
+
+// Déclenche le graphique uniquement quand les deux CSV sont prêts
+function checkMvtsGesLoaded() {
+    if (mvtsDailyLoaded && mvtsAnnualLoaded) {
+        buildMvtsGesChart(mvtsInitMode);
+    }
+}
+
+// Chargement des données quotidiennes
 parseCSV(`${DATA_PATH}EXPORT_daily_scopes.csv`, rows => {
     mvtsDaily = rows;
+    mvtsDailyLoaded = true;
+    checkMvtsGesLoaded();
 });
 
-// Charger données annuelles
+// Chargement des données annuelles
 parseCSV(`${DATA_PATH}EXPORT_yearly_total.csv`, rows => {
-    mvtsAnnual = rows.filter(r => r.année && r.mvt_total && r.emissions_totales);
+    mvtsAnnual = rows.filter(r =>
+        r.année && r.mvt_total && r.emissions_totales
+    );
+    mvtsAnnualLoaded = true;
+    checkMvtsGesLoaded();
 });
-
-function buildMvtsGesChart(mode = "daily") {
-    if (window._chartMvtsGes) window._chartMvtsGes.destroy();
-
-    const points = (mode === "daily")
-        ? mvtsDaily.map(r => ({
-            x: parseFloat((r.total_mvts || "0").replace(",", ".")),
-            y: parseFloat((r.total_scopes || "0").replace(",", ".")),
-            label: r.date
-        }))
-        : mvtsAnnual.map(r => ({
-            x: parseFloat((r.mvt_total || "0").replace(",", ".")),
-            y: parseFloat((r.emissions_totales || "0").replace(",", ".")),
-            label: r.année
-        }));
 
   // === Construction dynamique des datasets selon la vue ===
         let scatterDatasets = [];
@@ -2334,8 +2335,10 @@ if (reg) {
 }
 
 // Création automatique des contrôles et affichage initial
-const mvtsInitMode = ensureMvtsGesControls("chartMvtsVsGES", buildMvtsGesChart);
-setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
+const mvtsInitMode = ensureMvtsGesControls(
+    "chartMvtsVsGES",
+    buildMvtsGesChart
+);
 
 
  
