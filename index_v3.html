@@ -538,125 +538,93 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 <!-- =======================   RENOUVELLEMENT DE LA FLOTTE AERIENNE - Mvts par type et génération d'avions   ======================= -->
 
 <div class="card--narrow-header">
-    <h2 class="tooltip"
-        data-tip="Répartition des mouvements aériens selon les modèles d'appareils et leur génération">
-
-        Évolution du renouvellement de la flotte aérienne ⓘ
-    </h2>
+  <h2 class="tooltip"
+      data-tip="Répartition des mouvements aériens par génération et modèle d'appareil">
+    Évolution du renouvellement de la flotte aérienne ⓘ
+  </h2>
 </div>
 
 <div class="card card--narrow">
 
-    <!-- KPI : PART DES APPAREILS NOUVELLE GENERATION -->
-    <div class="fleet-kpi">
-        <div class="fleet-kpi-value" id="fleetNGPercent">
-            …
-        </div>
-        <div class="fleet-kpi-content">
-            <strong>
-                des mouvements réalisés par des appareils
-                de nouvelle génération
-            </strong>
-            <div id="fleetNGPeriod">
-                Depuis le 1er janvier 2026
-            </div>
-            <small>
-                B737-MAX8, A320neo et A321neo
-            </small>
-        </div>
+  <!-- KPI -->
+  <div class="fleet-kpi">
+    <div id="fleetNGPercent" class="fleet-kpi-value">…</div>
+
+    <div class="fleet-kpi-content">
+      <strong>
+        des mouvements réalisés par des appareils
+        de nouvelle génération
+      </strong>
+      <span id="fleetNGPeriod">Chargement...</span>
+      <small>B737-MAX8, A320neo, A321neo et A220-300</small>
+    </div>
+  </div>
+
+  <!-- Contrôles -->
+  <div class="fleet-controls">
+
+    <div class="fleet-control-group">
+      <strong>Vue :</strong>
+      <button type="button" class="fleet-btn" data-fleet-period="day">Par jour</button>
+      <button type="button" class="fleet-btn" data-fleet-period="week">Par semaine</button>
+      <button type="button" class="fleet-btn" data-fleet-period="month">Par mois</button>
     </div>
 
-    <!-- CONTROLES -->
-    <div class="fleet-controls">
-        <div class="fleet-control-group">
-            <strong>Vue :</strong>
-            <button type="button" class="fleet-btn"
-                    data-fleet-period="day">
-                Par jour
-            </button>
-            <button type="button" class="fleet-btn"
-                    data-fleet-period="week">
-                Par semaine
-            </button>
-            <button type="button" class="fleet-btn"
-                    data-fleet-period="month">
-                Par mois
-            </button>
-        </div>
-
-        <div class="fleet-control-group">
-            <strong>Affichage par :</strong>
-            <button type="button" class="fleet-btn"
-                    data-fleet-display="model">
-                Par type d'avions
-            </button>
-            <button type="button" class="fleet-btn"
-                    data-fleet-display="generation">
-                Par génération
-            </button>
-        </div>
-
-        <div class="fleet-control-group">
-            <strong>Résultats en :</strong>
-            <button type="button" class="fleet-btn"
-                    data-fleet-unit="absolute">
-                Valeurs absolues
-            </button>
-            <button type="button" class="fleet-btn"
-                    data-fleet-unit="percent">
-                %
-            </button>
-        </div>
+    <div class="fleet-control-group">
+      <strong>Affichage par :</strong>
+      <button type="button" class="fleet-btn" data-fleet-display="model">Par type d'avions</button>
+      <button type="button" class="fleet-btn" data-fleet-display="generation">Par génération</button>
     </div>
 
-    <!-- GRAPHIQUE -->
-    <div class="chart-host" style="height:450px;">
-        <canvas id="chartFleet"></canvas>
+    <div class="fleet-control-group">
+      <strong>Résultats en :</strong>
+      <button type="button" class="fleet-btn" data-fleet-unit="absolute">Valeurs absolues</button>
+      <button type="button" class="fleet-btn" data-fleet-unit="percent">%</button>
     </div>
 
-    <!-- BOUTONS EXPORT ET ZOOM -->
-    <div class="chart-buttons">
-        <button class="export-btn"
+  </div>
+
+  <!-- Graphique -->
+  <div class="chart-host" style="height:450px;">
+    <canvas id="chartFleet"></canvas>
+  </div>
+
+  <!-- Export et zoom -->
+  <div class="chart-buttons">
+    <button class="export-btn"
             onclick="exportChartCSV('chartFleet','renouvellement_flotte.csv')">
-            <i class="fa fa-download"></i>
-            Exporter
-        </button>
-        <button class="export-btn"
+      <i class="fa fa-download"></i> Exporter
+    </button>
+
+    <button class="export-btn"
             onclick="resetZoomChart('chartFleet')">
-            Réinitialiser le zoom
-        </button>
-    </div>
+      Réinitialiser le zoom
+    </button>
+  </div>
 
-    <!-- EXPLICATION -->
-    <h3>Que montre ce graphique ?</h3>
-    <p style="font-size:0.9375rem;line-height:1.6;">
+  <h3>Que montre ce graphique ?</h3>
 
-        Ce graphique présente l'évolution de la composition
-        de la flotte aérienne opérant à Paris-Beauvais.
+  <p style="font-size:0.9375rem;line-height:1.6;">
+    Ce graphique présente l'évolution de la composition de la flotte
+    aérienne opérant à Paris-Beauvais.
 
-        <br>Il distingue les appareils d'ancienne génération
-        (B737-800, A320 et A321) et ceux de nouvelle génération
-        (B737-MAX8, A320neo et A321neo).
+    <br>Il permet de distinguer les appareils d'ancienne et de nouvelle
+    génération, ou d'examiner individuellement les différents modèles.
 
-        <br>Les différentes vues permettent d'observer
-        l'évolution du nombre de mouvements ou de la proportion
-        de chaque catégorie, par jour, semaine ou mois.
+    <br>Les résultats peuvent être exprimés en nombre de mouvements
+    ou en pourcentage, par jour, semaine ou mois.
 
-        <br>La progression de la part des appareils de nouvelle
-        génération constitue un indicateur du renouvellement
-        de la flotte.
+    <br><strong>Le renouvellement de la flotte ne garantit pas une
+    diminution des émissions totales de GES : les gains d'efficacité
+    peuvent être compensés par l'augmentation du trafic aérien.</strong>
+  </p>
 
-        <br><strong>Ce renouvellement ne garantit toutefois pas
-        une diminution des émissions totales de GES :
-        les gains d'efficacité peuvent être compensés
-        par l'augmentation du trafic aérien.</strong>
-    </p>
+  <p style="font-size:0.75rem;color:#777;">
+    Un mouvement correspond à un décollage ou un atterrissage.
+    Les pourcentages sont calculés sur l'ensemble des mouvements
+    enregistrés.
+  </p>
 
-    <p style="font-size:0.75rem;color:#777;">
-        Un mouvement correspond à un décollage ou un atterrissage.
-        Les appareils non classés parmi les six modèles étudiés
-        sont regroupés dans la catégorie « Autres appareils ».
-    </p>
 </div>
 
     <h2 class="tooltip" data-tip="Liste détaillée des vols au départ avec distance et émissions estimées">
@@ -903,6 +871,16 @@ const DISPLAY_LABELS = {
   // 6) Émissions par destination
   "vols": "Nombre de vols (YTD)",
 
+  // Type d'aéronefs
+  "B738": "B737-800",
+  "B38M": "B737-Max 8",
+  "A320": "A320-200",
+  "A321": "A321-200",
+  "A20N": "A320neo",
+  "A21N": "A321neo",
+  "A319": "A319",
+  "B737": "B737-700",
+ 
   // 7) Vols départ — EXPORT_departures_YTD.csv
   "jour_semaine": "Jour",
   "heure_départ": "Heure de départ",
@@ -3401,6 +3379,9 @@ document.getElementById("coreNightSummary").innerHTML = `
     }); // arrivals
   });   // departures
 
+
+
+ 
   /* ====== 6 & 7. TABLE DATA PRO ====== */
   function createTable(containerId, data){
     if(!data || data.length === 0){
