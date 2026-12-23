@@ -3041,12 +3041,12 @@ function buildNightTables(){
     );
 
     const row = {
-      date: f.date,
-      heure: f["heure_départ"],
-      type: "Départ",
-      numero_vol: f.numero_vol,
-      compagnie: f.compagnie,
-      lieu: f.destination
+      Date: f.date,
+      Heure: f["heure_départ"],
+      Type: "Départ",
+      Numero_vol: f.numero_vol,
+      Compagnie: f.compagnie,
+      Lieu: f.destination
     };
 
     // avant 6h ou après 22h
@@ -3070,12 +3070,12 @@ function buildNightTables(){
     );
 
     const row = {
-      date: f.date,
-      heure: f["heure_arrivée"],
-      type: "Arrivée",
-      numero_vol: f.numero_vol,
-      compagnie: f.compagnie,
-      lieu: f.origine
+      Date: f.date,
+      Heure: f["heure_arrivée"],
+      Type: "Arrivée",
+      Numero_vol: f.numero_vol,
+      Compagnie: f.compagnie,
+      Lieu: f.origine
     };
 
     // avant 6h ou après 22h
@@ -3105,32 +3105,32 @@ const totalSensitive = sensitiveFlights.length;
 const totalCoreNight = coreNightFlights.length;
 
 const sensitiveDepartures =
-  sensitiveFlights.filter(f => f.type === "Départ").length;
+  sensitiveFlights.filter(f => f.Type === "Départ").length;
 
 const sensitiveArrivals =
-  sensitiveFlights.filter(f => f.type === "Arrivée").length;
+  sensitiveFlights.filter(f => f.Type === "Arrivée").length;
 
 const impactedDays =
   [...new Set(coreNightFlights.map(f => f.date))].length;
 
 const coreNightDepartures =
-  coreNightFlights.filter(f => f.type === "Départ").length;
+  coreNightFlights.filter(f => f.Type === "Départ").length;
 
 const coreNightArrivals =
-  coreNightFlights.filter(f => f.type === "Arrivée").length;
+  coreNightFlights.filter(f => f.Type === "Arrivée").length;
 
 const sensitiveDays =
   [...new Set(sensitiveFlights.map(f => f.date))].length;
 
  const before6 =
   sensitiveFlights.filter(f => {
-    const h = parseInt(f.heure.split(":")[0],10);
+    const h = parseInt(f.Heure.split(":")[0],10);
     return h < 6;
   }).length;
 
  const after22 =
   sensitiveFlights.filter(f => {
-    const h = parseInt(f.heure.split(":")[0],10);
+    const h = parseInt(f.Heure.split(":")[0],10);
     return h >= 22;
   }).length;
  
@@ -3220,11 +3220,6 @@ document.getElementById("coreNightSummary").innerHTML = `
 
 </div>
 `;
-
-
- 
-
- 
  
   createTable(
     "tableSensitiveFlights",
