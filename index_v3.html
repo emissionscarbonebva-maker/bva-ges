@@ -293,25 +293,48 @@
 
   <p>
   Cette structure montre que l’essentiel de l’impact climatique 
-  est lié aux <strong>opérations aériennes et à l’activité de transport</strong>strong>,
-  bien au-delà des seules activités directement opérées par le gestionnaire de l’aéroport sur lesquelles celui-ci porte sa communication de décarbonation.
+  est lié aux <strong>opérations aériennes et à l’activité de transport</strong>,
+  bien au-delà des seules activités directement opérées par le gestionnaire de l’aéroport sur lesquelles celui-ci concentre pourtant sa communication de décarbonation.
   </p>
    
   </div>
 
    
-<!-- Autres graphiques et tableaux -->   
+ <!-- Émissions journalières/hebdomadaires/mensuelles par scope --> 
+ <!-- Titre -->
+    <div class="card--narrow-header">  
     <h2 class="tooltip" data-tip="Émissions quotidiennes de GES réparties selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
-     Émissions journalières par scope ⓘ
+        Émissions journalières/hebdomadaires/mensuelles par scope ⓘ
       </h2>
-      <div class="card card--narrow">
-      <canvas id="chartDaily"></canvas>
+    </div>
+<!-- Card -->
+    <div class="card card--narrow">
+<!-- Graph -->
+        <canvas id="chartDaily"></canvas>
+<!-- Boutons export & reset zoom -->
+    <div class="chart-buttons">
+        <button class="export-btn"
+            onclick="exportChartCSV('chartDaily','daily_emissions.csv')">
+            <i class="fa fa-download"></i> Exporter
+        </button>
 
-      <button class="export-btn" onclick="exportChartCSV('chartDaily','emissions_journalieres_scopes.csv')">
-        <i class="fa fa-download"></i> Exporter
-      </button>
+        <button class="export-btn"
+            onclick="resetZoomChart('chartDaily')">
+            Réinitialiser le zoom
+        </button>
+    </div>
+<!-- Explication -->
+        <h3>Que montre ce graphique ?</h3>
+        <p style="font-size: 0.9375rem; line-height: 1.6;">
+                Les émissions quotidiennes varient fortement en fonction du niveau d’activité de l’aéroport, 
+                avec des cycles hebdomadaires liés au rythme des vols. Les émissions des aéronefs dominent très largement, tandis que les autres sources restent marginales et relativement stables.
+            <br>Cette dynamique montre de nouveau que le niveau d’émissions est directement déterminé par le trafic aérien : 
+                les pics et les creux d’activité se traduisent immédiatement dans les émissions observées. Une légère tendance à la hausse apparaît également sur la période présentée, 
+            et le début du mois d'avril montre une augmentation soudaine du trafic.
+        </p>  
     </div>
 
+   
    <h2 class="tooltip" data-tip="Total des émissions de GES depuis le 1er janvier selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
      Total des émissions par scope depuis le 1er janvier 2026 ⓘ
       </h2>
