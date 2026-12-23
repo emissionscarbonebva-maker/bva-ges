@@ -1668,7 +1668,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 🔹 KPI FINAL (écart vs trajectoire)
     // ======================================================
 
-function loadPCAET() {
+function loadPCAET(dates, pcaet, bvaCumul) {
  
     const lastPCAET = pcaet[pcaet.length - 1];
     const lastBVA = bvaCumul[bvaCumul.length - 1];
@@ -1887,8 +1887,49 @@ function loadPCAET() {
 
 }
 
-// ✅ Lancement du KPI PCAET
-loadPCAET();
+// ======================================================
+// CHARGEMENT DES DONNÉES PCAET DEPUIS LE CSV
+// ======================================================
+
+parseCSV('./data/EXPORT_pcaet.csv', function(rows) {
+
+    // Nettoyage et classement chronologique
+    const data = rows
+        .map(r => ({
+            date: r.date || r["\uFEFFdate"],
+            pcaet: parseFloat(String(r.trajectoire_pcaet).replace(",", ".")),
+            bva: parseFloat(String(r.trajectoire_BVA).replace(",", "."))
+        }))
+        .filter(r =>
+            r.date &&
+            Number.isFinite(r.pcaet) &&
+            Number.isFinite(r.bva)
+        )
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+    if (data.length === 0) {
+        console.error("Aucune donnée PCAET valide.");
+        return;
+    }
+
+    // Dates
+    const dates = data.map(r => r.date);
+
+    // Trajectoire PCAET déjà cumulée
+    const pcaet = data.map(r => r.pcaet);
+
+    // Calcul du cumul des émissions BVA
+    let cumul = 0;
+
+    const bvaCumul = data.map(r => {
+        cumul += r.bva;
+        return cumul;
+    });
+
+    // Construction du graphique et du texte
+    loadPCAET(dates, pcaet, bvaCumul);
+
+});
 
 
  /* ======= GRAPHIQUE CORRELATION : Mouvements vs GES — Daily & Annual ====== */
