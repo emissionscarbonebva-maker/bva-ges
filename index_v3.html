@@ -870,16 +870,6 @@ const DISPLAY_LABELS = {
 
   // 6) Émissions par destination
   "vols": "Nombre de vols (YTD)",
-
-  // Type d'aéronefs
-  "B738": "B737-800",
-  "B38M": "B737-Max 8",
-  "A320": "A320-200",
-  "A321": "A321-200",
-  "A20N": "A320neo",
-  "A21N": "A321neo",
-  "A319": "A319",
-  "B737": "B737-700",
  
   // 7) Vols départ — EXPORT_departures_YTD.csv
   "jour_semaine": "Jour",
@@ -3380,6 +3370,492 @@ document.getElementById("coreNightSummary").innerHTML = `
   });   // departures
 
 
+ /* =========================   RENOUVELLEMENT DE LA FLOTTE AERIENNE - Mvts part type et génération d'avions   ========================= */
+
+(function initFleetChart() {
+
+    const canvas = document.getElementById("chartFleet");
+    if (!canvas) return;
+
+    let fleetPeriod = "month";
+    let fleetDisplay = "generation";
+    let fleetUnit = "percent";
+
+    let fleetChart = null;
+    let fleetData = [];
+
+    // ========================================================
+    // 1. CORRESPONDANCES DES APPAREILS
+    // ========================================================
+
+    const aircraftMap = {
+        "B738": "B737-800",
+        "B38M": "B737-MAX8",
+        "B737": "B737-700",
+        "A319": "A319-100",
+        "A320": "A320-200",
+        "A20N": "A320neo",
+        "A321": "A321-200",
+        "A21N": "A321neo",
+        "BCS3": "A220-300"
+    };
+
+    const newGeneration = [
+        "B737-MAX8",
+        "A320neo",
+        "A321neo",
+        "A220-300"
+    ];
+
+    const oldGeneration = [
+        "B737-800",
+        "B737-700",
+        "A319-100",
+        "A320-200",
+        "A321-200"
+    ];
+
+    const modelOrder = [
+        "B737-800",
+        "B737-700",
+        "A319-100",
+        "A320-200",
+        "A321-200",
+        "B737-MAX8",
+        "A320neo",
+        "A321neo",
+        "A220-300",
+        "Autres appareils"
+    ];
+
+    const generationOrder = [
+        "Ancienne génération",
+        "Nouvelle génération",
+        "Autres appareils"
+    ];
+
+    const colors = {
+        "B737-800": "#274c77",
+        "B737-700": "#17365d",
+        "A319-100": "#7598bd",
+        "A320-200": "#5283b0",
+        "A321-200": "#91b3d3",
+
+        "B737-MAX8": "#167d59",
+        "A320neo": "#36a97b",
+        "A321neo": "#82cdaa",
+        "A220-300": "#a3d9bd",
+
+        "Ancienne génération": "#3478b4",
+        "Nouvelle génération": "#27a36b",
+        "Autres appareils": "#999999"
+    };
+
+    // ========================================================
+    // 2. CLASSIFICATION
+    // ========================================================
+
+    function classifyAircraft(row) {
+        const code = String(row.type_avion || "")
+            .trim()
+            .toUpperCase();
+
+        const model = aircraftMap[code] || "Autres appareils";
+        let generation = "Autres appareils";
+        if (newGeneration.includes(model)) {
+            generation = "Nouvelle génération";
+        }
+        if (oldGeneration.includes(model)) {
+            generation = "Ancienne génération";
+        }
+        return {
+            date: String(row.date || "").trim(),
+            model,
+            generation
+        };
+    }
+
+    // ========================================================
+    // 3. PERIODES
+    // ========================================================
+
+    function getFleetPeriod(date, period) {
+
+        if (period === "day") return date;
+        if (period === "month") return date.slice(0, 7);
+
+        // Semaine ISO
+        const d = new Date(date + "T12:00:00");
+        const utc = new Date(Date.UTC(
+            d.getFullYear(),
+            d.getMonth(),
+            d.getDate()
+        ));
+
+        const day = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - day);
+        const year = utc.getUTCFullYear();
+        const start = new Date(Date.UTC(year, 0, 1));
+        const week = Math.ceil(
+            (((utc - start) / 86400000) + 1) / 7
+        );
+
+        return `${year}-S${String(week).padStart(2, "0")}`;
+    }
+
+    // ========================================================
+    // 4. KPI ANNUEL
+    // ========================================================
+
+    function updateFleetKPI() {
+        const total = fleetData.length;
+        const ng = fleetData.filter(
+            r => r.generation === "Nouvelle génération"
+        ).length;
+
+        const pct = total ? (ng / total) * 100 : 0;
+        document.getElementById("fleetNGPercent").textContent =
+            pct.toLocaleString("fr-FR", {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1
+            }) + " %";
+
+        if (total) {
+            const lastDate = new Date(
+                fleetData[total - 1].date + "T12:00:00"
+            );
+
+            document.getElementById("fleetNGPeriod").textContent =
+                `Du 1er janvier ${DATA_YEAR} au ` +
+                lastDate.toLocaleDateString("fr-FR", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+        }
+    }
+
+    // ========================================================
+    // 5. CONSTRUCTION DU GRAPHIQUE
+    // ========================================================
+
+    function buildFleetChart() {
+        if (!fleetData.length) return;
+        const categories = fleetDisplay === "generation"
+            ? generationOrder
+            : modelOrder;
+        const aggregation = {};
+        const periods = new Set();
+        fleetData.forEach(row => {
+            const period = getFleetPeriod(
+                row.date,
+                fleetPeriod
+            );
+            const category = fleetDisplay === "generation"
+                ? row.generation
+                : row.model;
+            periods.add(period);
+            if (!aggregation[period]) {
+                aggregation[period] = {};
+            }
+            aggregation[period][category] =
+                (aggregation[period][category] || 0) + 1;
+        });
+        const labels = [...periods].sort();
+        const totals = labels.map(period =>
+            categories.reduce(
+                (sum, category) =>
+                    sum + (aggregation[period][category] || 0),
+                0
+            )
+        );
+
+        const isPercent = fleetUnit === "percent";
+        const isDay = fleetPeriod === "day";
+        const chartType = isPercent || isDay
+            ? "line"
+            : "bar";
+        const datasets = categories.map((category, index) => {
+            const values = labels.map((period, i) => {
+                const count =
+                    aggregation[period][category] || 0;
+                if (!isPercent) return count;
+                return totals[i]
+                    ? (count / totals[i]) * 100
+                    : 0;
+            });
+
+            const color = colors[category] || "#999999";
+            return {
+                label: category,
+                type: chartType,
+                data: values,
+
+                borderColor: color,
+                backgroundColor: color + "55",
+
+                borderWidth: 2,
+                tension: 0.15,
+
+                pointRadius: isDay ? 1 : 2,
+                pointHoverRadius: 5,
+
+                fill: isPercent
+                    ? (index === 0 ? "origin" : "-1")
+                    : false,
+
+                stack: "fleet"
+            };
+        });
+
+        if (fleetChart) fleetChart.destroy();
+        fleetChart = new Chart(canvas, {
+            type: chartType,
+            data: {
+                labels,
+                datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: "index",
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: "top"
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const value = ctx.raw || 0;
+                                if (isPercent) {
+                                    return `${ctx.dataset.label} : ` +
+                                        value.toLocaleString("fr-FR", {
+                                            maximumFractionDigits: 1
+                                        }) + " %";
+                                }
+
+                                return `${ctx.dataset.label} : ` +
+                                    Math.round(value)
+                                        .toLocaleString("fr-FR") +
+                                    " mouvements";
+                            },
+                            footer: items => {
+                                if (!items.length) return "";
+                                const i = items[0].dataIndex;
+                                return "Total : " +
+                                    totals[i].toLocaleString("fr-FR") +
+                                    " mouvements";
+                            }
+                        }
+                    },
+                    zoom: {
+                        pan: {
+                            enabled: true,
+                            mode: "x"
+                        },
+                        zoom: {
+                            wheel: { enabled: true },
+                            pinch: { enabled: true },
+                            mode: "x"
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: isPercent || !isDay,
+                        title: {
+                            display: true,
+                            text: fleetPeriod === "day"
+                                ? "Date"
+                                : fleetPeriod === "week"
+                                    ? "Semaine ISO"
+                                    : "Mois"
+                        },
+                        ticks: {
+                            autoSkip: true,
+                            maxTicksLimit: 18
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        stacked: isPercent || !isDay,
+                        max: isPercent ? 100 : undefined,
+                        title: {
+                            display: true,
+                            text: isPercent
+                                ? "Part des mouvements (%)"
+                                : "Nombre de mouvements"
+                        },
+                        ticks: {
+                            callback: value =>
+                                isPercent
+                                    ? value + " %"
+                                    : value.toLocaleString("fr-FR")
+                        }
+                    }
+                }
+            }
+        });
+
+        updateFleetButtons();
+    }
+
+    // ========================================================
+    // 6. BOUTONS
+    // ========================================================
+
+    function updateFleetButtons() {
+
+        document.querySelectorAll("[data-fleet-period]")
+            .forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.fleetPeriod === fleetPeriod
+                );
+            });
+
+        document.querySelectorAll("[data-fleet-display]")
+            .forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.fleetDisplay === fleetDisplay
+                );
+            });
+
+        document.querySelectorAll("[data-fleet-unit]")
+            .forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.fleetUnit === fleetUnit
+                );
+            });
+    }
+
+    document.querySelectorAll("[data-fleet-period]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                fleetPeriod = button.dataset.fleetPeriod;
+                buildFleetChart();
+            });
+        });
+
+    document.querySelectorAll("[data-fleet-display]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                fleetDisplay = button.dataset.fleetDisplay;
+                buildFleetChart();
+            });
+        });
+
+    document.querySelectorAll("[data-fleet-unit]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                fleetUnit = button.dataset.fleetUnit;
+                buildFleetChart();
+            });
+        });
+
+    // ========================================================
+    // 7. CHARGEMENT DES CSV
+    // ========================================================
+
+    Promise.all([
+
+        fetch(`${DATA_PATH}EXPORT_departures_YTD.csv`)
+            .then(r => {
+                if (!r.ok) throw new Error("Départs HTTP " + r.status);
+                return r.text();
+            }),
+
+        fetch(`${DATA_PATH}EXPORT_arrivals_YTD.csv`)
+            .then(r => {
+                if (!r.ok) throw new Error("Arrivées HTTP " + r.status);
+                return r.text();
+            })
+
+    ])
+
+    .then(([departuresText, arrivalsText]) => {
+
+        function parseFleetCSV(text) {
+
+            const lines = text
+                .replace(/^\uFEFF/, "")
+                .split(/\r?\n/)
+                .filter(line => line.trim());
+
+            if (lines.length < 2) return [];
+
+            const separator = lines[0].includes(";")
+                ? ";"
+                : ",";
+
+            const headers = lines[0]
+                .split(separator)
+                .map(h => h.trim());
+
+            return lines.slice(1).map(line => {
+
+                const values = line.split(separator);
+                const row = {};
+
+                headers.forEach((header, i) => {
+                    row[header] = (values[i] || "").trim();
+                });
+
+                return row;
+            });
+        }
+
+        const departures = parseFleetCSV(departuresText);
+        const arrivals = parseFleetCSV(arrivalsText);
+
+        fleetData = [...departures, ...arrivals]
+
+            .map(classifyAircraft)
+
+            .filter(row =>
+                /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
+                row.date.startsWith(String(DATA_YEAR)) &&
+                !isNaN(new Date(row.date + "T12:00:00").getTime())
+            )
+
+            .sort((a, b) =>
+                a.date.localeCompare(b.date)
+            );
+
+        if (!fleetData.length) {
+            throw new Error("Aucun mouvement valide");
+        }
+
+        console.log(
+            "Flotte :",
+            fleetData.length,
+            "mouvements chargés"
+        );
+
+        updateFleetKPI();
+        buildFleetChart();
+    })
+
+    .catch(error => {
+
+        console.error(
+            "Erreur chargement flotte :",
+            error
+        );
+
+        document.getElementById("fleetNGPeriod").textContent =
+            "Données indisponibles";
+    });
+
+})();
 
  
   /* ====== 6 & 7. TABLE DATA PRO ====== */
