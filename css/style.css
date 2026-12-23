@@ -847,11 +847,11 @@ header{ padding: clamp(14px, 3.5vw, 25px); }
 /* Contrôles */
 
 .fleet-controls {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 16px;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
     margin: 12px 0 22px;
 }
 
@@ -903,8 +903,7 @@ header{ padding: clamp(14px, 3.5vw, 25px); }
     }
 
     .fleet-controls {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
         gap: 12px;
     }
 
