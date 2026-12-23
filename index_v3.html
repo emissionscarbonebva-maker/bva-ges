@@ -582,6 +582,20 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
       <button type="button" class="fleet-btn" data-fleet-unit="percent">%</button>
     </div>
 
+    <div class="fleet-control-group">
+        <strong>Calcul :</strong>
+        <button type="button"
+                class="fleet-btn"
+                data-fleet-cumul="period">
+            Par période
+        </button>    
+        <button type="button"
+                class="fleet-btn"
+                data-fleet-cumul="cumulative">
+            Cumulé
+        </button>    
+    </div>
+   
   </div>
 
   <!-- Graphique -->
@@ -3380,6 +3394,7 @@ document.getElementById("coreNightSummary").innerHTML = `
     let fleetPeriod = "month";
     let fleetDisplay = "generation";
     let fleetUnit = "percent";
+    let fleetCumul = "period";
 
     let fleetChart = null;
     let fleetData = [];
@@ -3562,13 +3577,41 @@ document.getElementById("coreNightSummary").innerHTML = `
                 (aggregation[period][category] || 0) + 1;
         });
         const labels = [...periods].sort();
-        const totals = labels.map(period =>
-            categories.reduce(
-                (sum, category) =>
-                    sum + (aggregation[period][category] || 0),
-                0
-            )
-        );
+// ======================================================
+// CALCUL PAR PERIODE OU CUMULE
+// ======================================================
+
+const valuesByCategory = {};
+
+categories.forEach(category => {
+
+    let cumul = 0;
+
+    valuesByCategory[category] = labels.map(period => {
+
+        const value = aggregation[period][category] || 0;
+
+        if (fleetCumul === "cumulative") {
+            cumul += value;
+            return cumul;
+        }
+
+        return value;
+    });
+
+});
+
+// Total des mouvements pour chaque point du graphique
+
+const totals = labels.map((period, index) => {
+
+    return categories.reduce((sum, category) => {
+
+        return sum + valuesByCategory[category][index];
+
+    }, 0);
+
+});
 
         const isPercent = fleetUnit === "percent";
         const isDay = fleetPeriod === "day";
@@ -3577,8 +3620,7 @@ document.getElementById("coreNightSummary").innerHTML = `
             : "bar";
         const datasets = categories.map((category, index) => {
             const values = labels.map((period, i) => {
-                const count =
-                    aggregation[period][category] || 0;
+                const count = valuesByCategory[category][i];
                 if (!isPercent) return count;
                 return totals[i]
                     ? (count / totals[i]) * 100
@@ -3732,6 +3774,15 @@ document.getElementById("coreNightSummary").innerHTML = `
                     button.dataset.fleetUnit === fleetUnit
                 );
             });
+     
+        document.querySelectorAll("[data-fleet-cumul]")
+            .forEach(button => {
+              button.classList.toggle(
+                   "active",
+                   button.dataset.fleetCumul === fleetCumul
+               );
+           });
+    
     }
 
     document.querySelectorAll("[data-fleet-period]")
@@ -3761,6 +3812,18 @@ document.getElementById("coreNightSummary").innerHTML = `
             });
         });
 
+// ======================================================
+// BOUTONS PAR PERIODE / CUMULE
+// ======================================================
+
+   document.querySelectorAll("[data-fleet-cumul]")
+       .forEach(button => {
+           button.addEventListener("click", () => {
+               fleetCumul = button.dataset.fleetCumul;
+               buildFleetChart();
+           });
+       });
+ 
     // ========================================================
     // 7. CHARGEMENT DES CSV
     // ========================================================
