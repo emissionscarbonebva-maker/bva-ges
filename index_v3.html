@@ -671,7 +671,7 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
      </div>
 
     <h2 class="tooltip" data-tip="Liste détaillée des vols ayant atterris ou décollés avant 6h et après 22h">
-        📅 Mouvements en horaires sensibles 🛌 22h-6h ⓘ
+        📅 Mouvements en horaires nocturnes 🛌 22h-6h ⓘ
       </h2>
     <div class="card card--normal">
 
@@ -729,7 +729,7 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 </div>
   
   
-    <h2>Mentions légales</h2>
+    <h2>📋 Mentions légales</h2>
     <div class="card card--normal" id="mentions">
  
     <p>
@@ -3019,7 +3019,7 @@ const mvtsInitMode = ensureMvtsGesControls(
 
   /* ====== 5. Emissions par destination (Départs + Arrivées) ====== */
 
-/* Partie pour le calcul des horaires sensibles et horaire de nuit */
+/* Partie pour le calcul des horaires nocturnes et horaire de nuit */
 let departuresData = [];
 let arrivalsData = [];
 
@@ -3158,7 +3158,7 @@ document.getElementById("nightSummary").innerHTML = `
 
     <div class="night-card">
   <div class="night-number">${totalSensitive.toLocaleString('fr-FR')}</div>
-  <div class="night-label">Mouvements en horaires sensibles</div>
+  <div class="night-label">Mouvements en horaires nocturnes</div>
 </div>
 
 <div class="night-card">
