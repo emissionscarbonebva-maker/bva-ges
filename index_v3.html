@@ -2172,6 +2172,39 @@ parseCSV(`${DATA_PATH}EXPORT_yearly_total.csv`, rows => {
     checkMvtsGesLoaded();
 });
 
+// CONSTRUCTION DU GRAPHIQUE CORRELATION MOUVEMENTS / GES
+
+function buildMvtsGesChart(mode = "daily") {
+
+    // Supprime le graphique précédent si nécessaire
+    if (window._chartMvtsGes) {
+        window._chartMvtsGes.destroy();
+    }
+
+    // Sélection des données selon la vue
+    const points = (mode === "daily")
+
+        ? mvtsDaily.map(r => ({
+            x: parseFloat(
+                (r.total_mvts || "0").replace(",", ".")
+            ),
+            y: parseFloat(
+                (r.total_scopes || "0").replace(",", ".")
+            ),
+            label: r.date
+        }))
+
+        : mvtsAnnual.map(r => ({
+            x: parseFloat(
+                (r.mvt_total || "0").replace(",", ".")
+            ),
+            y: parseFloat(
+                (r.emissions_totales || "0").replace(",", ".")
+            ),
+            label: r.année
+        }));
+
+ 
   // === Construction dynamique des datasets selon la vue ===
         let scatterDatasets = [];
 
