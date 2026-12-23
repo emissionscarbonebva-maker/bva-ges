@@ -3920,12 +3920,6 @@ const totals = labels.map((period, index) => {
             throw new Error("Aucun mouvement valide");
         }
 
-        console.log(
-            "Flotte :",
-            fleetData.length,
-            "mouvements chargés"
-        );
-
         updateFleetKPI();
         buildFleetChart();
     })
