@@ -3258,11 +3258,8 @@ document.getElementById("coreNightSummary").innerHTML = `
         btnVols.textContent = "Nombre de mouvements";
 
         [btnEmi, btnVols].forEach(b => {
-          b.style.padding = "6px 10px";
-          b.style.border = "1px solid #cbd5e1";
-          b.style.borderRadius = "6px";
-          b.style.background = "#f8fafc";
-          b.style.cursor = "pointer";
+            b.className = "btn-period";
+            b.type = "button";
         });
 
         controls.appendChild(strong);
@@ -3398,10 +3395,31 @@ document.getElementById("coreNightSummary").innerHTML = `
       }
 
       const btns = document.getElementById("chartDestination")._sortBtns || {};
-      btns.btnEmi?.addEventListener("click", () => { sortKey = "emission"; buildDestinationChart(); });
-      btns.btnVols?.addEventListener("click", () => { sortKey = "vols"; buildDestinationChart(); });
+const btns = document.getElementById("chartDestination")._sortBtns || {};
 
-      buildDestinationChart();
+// Fonction de mise à jour du bouton actif
+function updateSortButtons() {
+    btns.btnEmi?.classList.toggle("active", sortKey === "emission");
+    btns.btnVols?.classList.toggle("active", sortKey === "vols");
+}
+
+// Bouton Émissions
+btns.btnEmi?.addEventListener("click", () => {
+    sortKey = "emission";
+    updateSortButtons();
+    buildDestinationChart();
+});
+
+// Bouton Nombre de mouvements
+btns.btnVols?.addEventListener("click", () => {
+    sortKey = "vols";
+    updateSortButtons();
+    buildDestinationChart();
+});
+
+// Affichage initial
+updateSortButtons();
+buildDestinationChart();
     }); // arrivals
   });   // departures
 
