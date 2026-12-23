@@ -299,8 +299,7 @@
    
   </div>
 
-   
- <!-- Émissions journalières/hebdomadaires/mensuelles par scope --> 
+                 <!-- Émissions journalières/hebdomadaires/mensuelles par scope --> 
  <!-- Titre -->
     <div class="card--narrow-header">  
     <h2 class="tooltip" data-tip="Émissions quotidiennes de GES réparties selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
@@ -335,15 +334,41 @@
     </div>
 
    
-   <h2 class="tooltip" data-tip="Total des émissions de GES depuis le 1er janvier selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
-     Total des émissions par scope depuis le 1er janvier 2026 ⓘ
+                 <!-- Total des émissions par scope depuis le 1er janvier 2026 -->
+<!-- Titre -->
+    <div class="card--narrow-header">
+    <h2 class="tooltip" data-tip="Total des émissions de GES depuis le 1er janvier selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
+        Total des émissions par scope depuis le 1er janvier 2026 ⓘ
       </h2>
-      <div class="card card--narrow">
-      <canvas id="chartCumul"></canvas>
+    </div>
+<!-- Card -->
+    <div class="card card--narrow">
+<!-- Graph -->
+        <canvas id="chartCumul"></canvas>
+<!-- Boutons export & reset zoom -->
+      <div class="chart-buttons">
+        <button class="export-btn"
+            onclick="exportChartCSV('chartCumul','cumul_emissions.csv')">
+            <i class="fa fa-download"></i> Exporter
+        </button>
 
-      <button class="export-btn" onclick="exportChartCSV('chartCumul','cumul_annuel_scopes.csv')">
-        <i class="fa fa-download"></i> Exporter
-      </button>
+        <button class="export-btn"
+            onclick="resetZoomChart('chartCumul')">
+            Réinitialiser le zoom
+        </button>
+    </div>
+<!-- Explication -->
+    <h3>Que montre ce graphique ?</h3>
+        <p style="font-size: 0.9375rem; line-height: 1.6;">
+            Ce graphique présente l’évolution cumulée des émissions de gaz à effet de serre depuis le début de l’année.
+            <br>Contrairement au graphique précédent, les variations périodiques d’activité disparaissent ici au profit d’une tendance continue : 
+            les émissions augmentent de manière régulière au fil du temps, traduisant l’accumulation progressive de l’impact climatique.
+            <br>Les émissions liées aux opérations aériennes (en bleu) représentent l’essentiel du total cumulé.
+            Leur progression quasi linéaire montre que chaque journée d’activité contribue de manière significative à l’augmentation globale des émissions.
+            <br>Les autres postes (transports terrestres et activités aéroportuaires) suivent également une progression continue, mais restent très largement minoritaires dans le cumul total.
+            <br> Cette représentation met en évidence un point clé : <strong>en l’absence de réduction du trafic ou de transformation structurelle du secteur, 
+            les émissions ne se stabilisent pas, elles s’accumulent jour après jour, renforçant l’empreinte carbone globale de la plateforme</strong>.
+        </p>  
     </div>
   
     <h2 class="tooltip" data-tip="Emissions des GES du scope 3 ''Aéronefs'' (APU, décollage-atterrissage, vol 1/2 croisière) générées par les différentes compagnies opérants sur l'aéroport">
