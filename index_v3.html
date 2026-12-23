@@ -3041,12 +3041,12 @@ function buildNightTables(){
     );
 
     const row = {
-      Date: f.date,
-      Heure: f["heure_départ"],
-      Type: "Départ",
-      Numero_vol: f.numero_vol,
-      Compagnie: f.compagnie,
-      Lieu: f.destination
+      date: f.date,
+      heure: f["heure_départ"],
+      type: "Départ",
+      numero_vol: f.numero_vol,
+      compagnie: f.compagnie,
+      lieu: f.destination
     };
 
     // avant 6h ou après 22h
@@ -3070,12 +3070,12 @@ function buildNightTables(){
     );
 
     const row = {
-      Date: f.date,
-      Heure: f["heure_arrivée"],
-      Type: "Arrivée",
-      Numero_vol: f.numero_vol,
-      Compagnie: f.compagnie,
-      Lieu: f.origine
+      date: f.date,
+      heure: f["heure_arrivée"],
+      type: "Arrivée",
+      numero_vol: f.numero_vol,
+      compagnie: f.compagnie,
+      lieu: f.origine
     };
 
     // avant 6h ou après 22h
