@@ -1189,46 +1189,54 @@ function kpi_formatTonsFR(n) {
 
 
 /***************************************************************
- * 🔧 6. Mise à jour automatique :
- *       "Dernière mise à jour le XX mois XXXX à HH:MM"
- *    Source : data/EXPORT_update_time.csv
+ * 🔧 6. Mise à jour automatique
+ * Source : DATA_PATH + EXPORT_update_time.csv
  ***************************************************************/
-document.addEventListener("DOMContentLoaded", () => {
 
-    fetch(`${DATA_PATH}EXPORT_update_time.csv`)
-        .then(r => r.text())
-        .then(text => {
-            const lines = text.trim().split(/\r?\n/);
-            if (lines.length < 2) return;
+fetch(`${DATA_PATH}EXPORT_update_time.csv`)
+    .then(r => r.text())
+    .then(text => {
 
-            const [dateStr, timeStr] = lines[1].split(",").map(v => v.trim());
-            const d = new Date(`${dateStr}T${timeStr}`);
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return;
 
-            const el = document.getElementById("update-date");
-            if (!el) return;
+        const [dateStr, timeStr] = lines[1].split(",").map(v => v.trim());
+        const d = new Date(`${dateStr}T${timeStr}`);
 
-            if (!isNaN(d)) {
-                const fDate = d.toLocaleDateString("fr-FR", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                });
-                const fTime = d.toLocaleTimeString("fr-FR", {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                });
+        const el = document.getElementById("update-date");
+        if (!el) return;
 
-                el.textContent = `dernière mise à jour le ${fDate} à ${fTime}`;
-            } else {
-                el.textContent = "date de mise à jour indisponible";
-            }
-        })
-        .catch(() => {
-            const el = document.getElementById("update-date");
-            if (el) el.textContent = "date de mise à jour indisponible";
-        });
+        if (!isNaN(d)) {
 
-});
+            const fDate = d.toLocaleDateString("fr-FR", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            const fTime = d.toLocaleTimeString("fr-FR", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            el.textContent = `dernière mise à jour le ${fDate} à ${fTime}`;
+
+        } else {
+            el.textContent = "date de mise à jour indisponible";
+        }
+
+    })
+    .catch(error => {
+
+        console.error("Erreur chargement date :", error);
+
+        const el = document.getElementById("update-date");
+
+        if (el) {
+            el.textContent = "date de mise à jour indisponible";
+        }
+
+    });
 
 /***************************************************************
  *  js/accueil_kpi.js – PARTIE 2/3
