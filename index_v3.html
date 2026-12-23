@@ -664,6 +664,39 @@ function exportChartCSV(chartId, filename){
   link.click();
 }
 
+/* ===== Couleurs pour le graph GES/mvts ===== */
+const COLORS_12 = [
+    "#1f77b4", // Janvier - bleu BVA
+    "#ff7f0e", // Février - orange
+    "#2ca02c", // Mars - vert
+    "#9467bd", // Avril - violet
+    "#d62728", // Mai - rouge
+    "#17becf", // Juin - turquoise
+    "#8c564b", // Juillet - brun doux
+    "#e377c2", // Août - rose pastel
+    "#7f7f7f", // Septembre - gris
+    "#bcbd22", // Octobre - vert olive
+    "#1f3c88", // Novembre - bleu nuit
+    "#ff9d00"  // Décembre - orange ambré (plus doux)
+];
+
+const COLORS_10 = [
+    "#1f77b4", // 2016 - bleu
+    "#6a8ad7", // 2017 - bleu lavande
+    "#9467bd", // 2018 - violet
+    "#c17ecb", // 2019 - violet clair
+    "#e377c2", // 2020 - rose
+    "#ff7f0e", // 2021 - orange
+    "#ffb55a", // 2022 - orange clair
+    "#2ca02c", // 2023 - vert
+    "#8bc34a", // 2024 - vert clair
+    "#dfba2f"  // 2025 - doré (Ryanair)
+];
+
+/* ===== ZOOM GRAPHIQUE ===== */
+Chart.register(ChartZoom);
+
+ 
 /* ======================
    MAPPING DES LIBELLÉS
    ====================== */
@@ -853,6 +886,132 @@ document.addEventListener("DOMContentLoaded", function(){
     return saved;
   }
 
+/* ====== Contrôles Daily / Annual pour Mvts vs GES ====== */
+function ensureMvtsGesControls(canvasId, onChange) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    if (canvas._mvtsControls) return canvas._mvtsControls.value;
+
+    const holder = document.createElement("div");
+    holder.className = "period-controls";
+    holder.style.display = "flex";
+    holder.style.alignItems = "center";
+    holder.style.gap = "8px";
+    holder.style.margin = "8px 0 4px 0";
+
+    const strong = document.createElement("strong");
+    strong.textContent = "Vue :";
+
+    const mkBtn = (label, value) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.dataset.value = value;
+        b.className = "btn-period";
+        Object.assign(b.style, {
+            padding: "6px 10px",
+            border: "1px solid #cbd5e1",
+            borderRadius: "6px",
+            background: "#f8fafc",
+            cursor: "pointer"
+        });
+        b.addEventListener("click", () => {
+            setActive(value);
+            localStorage.setItem(`agg_${canvasId}_mvts`, value);
+            onChange?.(value);
+        });
+        return b;
+    };
+
+    const btnDaily = mkBtn("Quotidienne", "daily");
+    const btnAnnual = mkBtn("Annuelle", "annual");
+
+    holder.appendChild(strong);
+    holder.appendChild(btnDaily);
+    holder.appendChild(btnAnnual);
+
+    canvas.parentElement.insertBefore(holder, canvas);
+
+    function setActive(val) {
+        [btnDaily, btnAnnual].forEach(b => {
+            const active = b.dataset.value === val;
+            b.style.background = active ? "#e2e8f0" : "#f8fafc";
+            b.style.borderColor = active ? "#94a3b8" : "#cbd5e1";
+            b.style.fontWeight = active ? "600" : "500";
+        });
+        canvas._mvtsControls.value = val;
+    }
+
+    canvas._mvtsControls = { setActive, value: "daily" };
+
+    const saved = localStorage.getItem(`agg_${canvasId}_mvts`) || "daily";
+    setActive(saved);
+    return saved;
+}
+
+
+  /* ====== Fonction pour le calcul des régression linéaire GES = f(mvts) ====== */
+function linearRegression(points) {
+    const n = points.length;
+    if (n < 2) return null;
+
+    let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+
+    points.forEach(p => {
+        sumX += p.x;
+        sumY += p.y;
+        sumXY += p.x * p.y;
+        sumXX += p.x * p.x;
+    });
+
+    const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+    const intercept = (sumY - slope * sumX) / n;
+
+    const r2 = (() => {
+        let ssTot = 0, ssRes = 0;
+        const meanY = sumY / n;
+        points.forEach(p => {
+            const pred = slope * p.x + intercept;
+            ssRes += Math.pow(p.y - pred, 2);
+            ssTot += Math.pow(p.y - meanY, 2);
+        });
+        return 1 - ssRes / ssTot;
+    })();
+
+    return { slope, intercept, r2 };
+}
+
+  /* ===== Plugin Chart.js : affichage équation + R² ===== */
+const regressionLabelPlugin = {
+    id: "regressionLabelPlugin",
+    afterDatasetsDraw(chart, args, options) {
+        if (!options?.display) return;
+
+        const { ctx, chartArea } = chart;
+
+        ctx.save();
+        ctx.font = "13px Arial";
+        ctx.fillStyle = options.color || "#333";
+
+        const textLines = options.text || [];
+        const lineHeight = 16;
+
+        // Position automatiquement dans le coin haut‑droite du CHART AREA
+        const paddingX = 10;
+        const paddingY = 10;
+
+        const x = chartArea.right - paddingX - 180;  // décalage horizontal (ajuste si besoin)
+        const y = chartArea.top + paddingY;
+
+        textLines.forEach((line, i) => {
+            ctx.fillText(line, x, y + i * lineHeight);
+        });
+
+        ctx.restore();
+    }
+};
+
+Chart.register(regressionLabelPlugin);
+ 
   /* ======================================================
      === KPIs MAJ ===
      KPI 1 : bascule sur EXPORT_cumul_scopes.csv (ligne la + récente)
@@ -1847,7 +2006,7 @@ if (reg) {
 
 // Création automatique des contrôles et affichage initial
 const mvtsInitMode = ensureMvtsGesControls("chartMvtsVsGES", buildMvtsGesChart);
-setTimeout(() => buildMvtsGesChart(mvtsInitMode), 400);
+setTimeout(() => buildMvtsGesChart(mvtsInitMode), 1000);
 
 
  
