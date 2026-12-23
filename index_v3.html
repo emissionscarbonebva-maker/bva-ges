@@ -371,42 +371,105 @@
         </p>  
     </div>
   
+<!-- Émissions journalières/hebdomadaires/mensuelles par compagnie -->
+<!-- Titre -->
+    <div class="card--narrow-header">
     <h2 class="tooltip" data-tip="Emissions des GES du scope 3 ''Aéronefs'' (APU, décollage-atterrissage, vol 1/2 croisière) générées par les différentes compagnies opérants sur l'aéroport">
-        Émissions journalières par compagnie ⓘ 
+        Émissions journalières/hebdomadaires/mensuelles par compagnie ⓘ 
      </h2>
-     <div class="card card--narrow">
-      <canvas id="chartAirlines"></canvas>
+    </div>
+<!-- Card -->
+    <div class="card card--narrow">
+<!-- Graph -->
+        <canvas id="chartAirlines"></canvas>
+<!-- Boutons export & reset zoom -->
+       <div class="chart-buttons">
+        <button class="export-btn"
+            onclick="exportChartCSV('chartAirlines','compagnies_emissions.csv')">
+            <i class="fa fa-download"></i> Exporter
+        </button>
 
-      <button class="export-btn" onclick="exportChartCSV('chartAirlines','emissions_compagnies.csv')">
-        <i class="fa fa-download"></i> Exporter
-      </button>
+        <button class="export-btn"
+            onclick="resetZoomChart('chartAirlines')">
+            Réinitialiser le zoom
+        </button>
+    </div>
+<!-- Explication -->
+    <h3>Que montre ce graphique ?</h3>
+        <p style="font-size: 0.9375rem; line-height: 1.6;">
+            Comme vu précédemment, les émissions liées aux aéronefs constituent l’essentiel (près de 90%) de l’impact climatique de la plateforme.
+            Le graphique ci-dessus en propose une lecture plus détaillée en présentant leur répartition par compagnie aérienne.
+            <br>On observe que les émissions sont très largement dominées par un acteur, Ryanair, dont l’activité structure l’essentiel des variations observées.
+            Les autres compagnies (Wizz Air, HiSky, SkyUp, Volotea…) contribuent de manière plus ponctuelle et à des niveaux nettement inférieurs.
+            <br>Cette lecture met en évidence une forte concentration des émissions : une part majoritaire de l’impact climatique repose sur un nombre très limité d’opérateurs, Ryanair principalement, et Wizz Air ensuite.
+            Elle souligne également que la dynamique globale des émissions dépend en grande partie des stratégies commerciales et du niveau d’activité de ces compagnies.
+        </p>  
     </div>
 
+                 <!-- Mouvements journaliers/hebdomadaires/mensuels par compagnie -->
+<!-- Titre -->
+    <div class="card--narrow-header">
     <h2 class="tooltip" data-tip="Nombre de mouvements (atterrissages et décollages) effectués chaque jour par compagnie">
-        Mouvements journaliers par compagnie ⓘ
+        Mouvements journaliers/hebdomadaires/mensuels par compagnie ⓘ
       </h2>
-      <div class="card card--narrow">
-      <canvas id="chartRotations"></canvas>
+    </div>
+<!-- Card -->
+    <div class="card card--narrow">
+<!-- Graph -->
+        <canvas id="chartRotations"></canvas>
+<!-- Boutons export & reset zoom -->
+       <div class="chart-buttons">
+        <button class="export-btn"
+            onclick="exportChartCSV('chartRotations','compagnies_mvts.csv')">
+            <i class="fa fa-download"></i> Exporter
+        </button>
 
-      <button class="export-btn" onclick="exportChartCSV('chartRotations','rotations_compagnies.csv')">
-        <i class="fa fa-download"></i> Exporter
-      </button>
+        <button class="export-btn"
+            onclick="resetZoomChart('chartRotations')">
+            Réinitialiser le zoom
+        </button>
+    </div>
+<!-- Explication -->
+    <h3>Que montre ce graphique ?</h3>
+        <p style="font-size: 0.9375rem; line-height: 1.6;">
+            Dans la continuité du graphique précédent, ce graphique montre le nombre de mouvements quotidiens par compagnie.
+            <br>On observe une correspondance directe entre activité et émissions : les compagnies les plus émettrices sont aussi celles qui opèrent le plus de vols. 
+            Ryanair domine très largement le trafic, suivie par Wizz Air, tandis que les autres compagnies restent marginales.
+            <br>La saisonnalité hebdomadaire est également visible, avec des creux réguliers de trafic les mardi et mercredi, en corrélation avec les niveaux d'émissions. Mais cette tendance semble évoluer avec le début du mois d'avril.
+            <br><strong>Cela confirme de nouveau que le niveau d’émissions dépend avant tout du volume de vols opérés.</strong>
+        </p>  
     </div>
 
-    <h2 class="tooltip" data-tip="Emissions de GES du scope ''Aéronefs'' et nombre de mouvements (atterrissages et décollages) selon la destination ou l'origine pour l'année 2026">
+                 <!-- Émissions et nombre de vols par destination depuis le 1er janvier -->
+<!-- Titre -->
+    <div class="card--narrow-header">
+     <h2 class="tooltip" data-tip="Emissions de GES du scope ''Aéronefs'' et nombre de mouvements (atterrissages et décollages) selon la destination ou l'origine pour l'année 2026">
         Émissions et nombre de vols par destination depuis le 1er janvier 2026 ⓘ
       </h2>
-      <div class="card card--narrow"> 
-      <canvas id="chartDestination"></canvas>
-
-      <button class="export-btn" onclick="exportChartCSV('chartDestination','emissions_destinations.csv')">
-        <i class="fa fa-download"></i> Exporter
-      </button>
-  
-      <p style="font-size:0.85em;color:#666;margin-top:10px;">
+    </div>
+<!-- Card -->
+    <div class="card card--narrow">
+<!-- Graph -->
+        <canvas id="chartDestination"></canvas>
+    <p style="font-size:0.75em;color:#777;margin-top:10px;">
         Les principales destinations représentant au moins 90% des émissions de GES ou 90% des mouvements sont affichées.
         Les autres sont regroupées dans « Autres destinations ».
       </p>
+<!-- Boutons export -->
+       <div class="chart-buttons">
+        <button class="export-btn"
+            onclick="exportChartCSV('chartDestination','destinations_emissions.csv')">
+            <i class="fa fa-download"></i> Exporter
+        </button>
+    </div>
+<!-- Explication -->
+    <h3>Que montre ce graphique ?</h3>
+        <p style="font-size: 0.9375rem; line-height: 1.6;">
+            Ce graphique compare, pour chaque destination, les émissions de gaz à effet de serre (barres) et le nombre de vols (courbe).
+            <br>On observe une corrélation globale entre les deux : les destinations les plus fréquentées sont aussi celles qui génèrent le plus d’émissions. 
+            Cependant, des écarts apparaissent selon les destinations, liés notamment aux distances parcourues puisqu'à nombre de vols équivalent, les trajets plus longs émettent davantage.
+            <br><strong>Cela montre que l’impact climatique ne dépend pas uniquement du volume de trafic, mais aussi de la structure du réseau de destinations (courtes vs longues distances).</strong>
+        </p>  
     </div>
   
     <h2 class="tooltip" data-tip="Liste détaillée des vols au départ avec distance et émissions estimées">
