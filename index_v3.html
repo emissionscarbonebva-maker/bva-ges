@@ -1063,13 +1063,6 @@ function ensureMvtsGesControls(canvasId, onChange) {
         b.textContent = label;
         b.dataset.value = value;
         b.className = "btn-period";
-        Object.assign(b.style, {
-            padding: "6px 10px",
-            border: "1px solid #cbd5e1",
-            borderRadius: "6px",
-            background: "#f8fafc",
-            cursor: "pointer"
-        });
         b.addEventListener("click", () => {
             setActive(value);
             localStorage.setItem(`agg_${canvasId}_mvts`, value);
@@ -1089,10 +1082,10 @@ function ensureMvtsGesControls(canvasId, onChange) {
 
     function setActive(val) {
         [btnDaily, btnAnnual].forEach(b => {
-            const active = b.dataset.value === val;
-            b.style.background = active ? "#e2e8f0" : "#f8fafc";
-            b.style.borderColor = active ? "#94a3b8" : "#cbd5e1";
-            b.style.fontWeight = active ? "600" : "500";
+            b.classList.toggle(
+                "active",
+                b.dataset.value === val
+            );
         });
         canvas._mvtsControls.value = val;
     }
