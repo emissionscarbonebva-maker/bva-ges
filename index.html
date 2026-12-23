@@ -2553,7 +2553,15 @@ document.getElementById("coreNightSummary").innerHTML = `
       const label = displayName(h);
       html += '<th class="'+(i===0?'sticky-col':'')+' filtered-header" data-header="'+h+'">';
       html += '<div style="display:flex; justify-content:space-between; align-items:center;">';
-      html += '<span>'+label+'</span>';
+        if (h === "emissions_pax") {
+         html += '<span style="white-space:normal; text-align:center; line-height:1.3;">';
+         html += 'Emissions GES par<br>';
+         html += 'passager par vol<br>';
+         html += '(kg éq CO₂)';
+         html += '</span>';
+       } else {
+         html += '<span>'+label+'</span>';
+       }
       html += '<span class="col-menu" data-col="'+h+'" style="cursor:pointer;">⋮</span>';
       html += '</div></th>';
     });
