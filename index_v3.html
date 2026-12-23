@@ -3050,7 +3050,7 @@ function buildNightTables(){
     };
 
     // avant 6h ou après 22h
-    if(hour < 6 || hour > 22){
+    if(hour < 6 || hour >= 22){
       sensitiveFlights.push(row);
     }
 
@@ -3079,7 +3079,7 @@ function buildNightTables(){
     };
 
     // avant 6h ou après 22h
-    if(hour < 6 || hour > 22){
+    if(hour < 6 || hour >= 22){
       sensitiveFlights.push(row);
     }
 
