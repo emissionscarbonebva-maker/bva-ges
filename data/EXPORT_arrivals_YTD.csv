@@ -1,4 +1,4 @@
-﻿date,heure_arrivée,numero_vol,compagnie,type_avion,origine,distance_km,emissions,
+﻿date,heure_arrivée,numero_vol,compagnie,type_avion,origine,distance_km,emissions,emissions_pax
 2026-12-22,23:12,FR3214,Ryanair,B738,Bologne,476.7924528,7.265754062,90.45445455
 2026-12-22,22:50,RR3699,Ryanair,B38M,Cracovie,651.625,7.951589184,94.97269853
 2026-12-22,22:23,FR3722,Ryanair,B38M,Manchester,284.55,3.47228038,41.47244407
