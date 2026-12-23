@@ -1209,9 +1209,7 @@ document.addEventListener("DOMContentLoaded", () => {
  *  Source CSV : ./data/EXPORT_cumul_scopes.csv
  ***************************************************************/
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    kpi_parseCSV("./data/EXPORT_cumul_scopes.csv", (rows, headers) => {
+kpi_parseCSV("./data/EXPORT_cumul_scopes.csv", (rows, headers) => {
 
         /***********************************************************
          * 1. Identification des colonnes CSV
@@ -1455,7 +1453,6 @@ options: {
         // On place ce bloc EXACTEMENT sous les deux légendes
         document.getElementById("kpiPuitsLegend")
             .insertAdjacentHTML("afterend", ordreHTML);
-        });
     });
 
 /***************************************************************
@@ -1465,9 +1462,7 @@ options: {
  *          “Location based (scope 1 & 2)” vs “Aéronefs”
  ***************************************************************/
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    kpi_parseCSV("./data/EXPORT_yearly_total.csv", (rows, headers) => {
+kpi_parseCSV("./data/EXPORT_yearly_total.csv", (rows, headers) => {
 
         /***********************************************************
          * 1. Identifier les colonnes
@@ -1684,8 +1679,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         document.getElementById("kpiS12AeroExplain").innerHTML = explainHTML;
-
-    });
 
 });
 
