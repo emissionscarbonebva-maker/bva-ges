@@ -342,7 +342,7 @@
 
     <div class="card card--normal">
       <h2 class="tooltip" data-tip="Liste détaillée des vols ayant atterris ou décollés avant 6h et après 22h">
-        Mouvements en horaires sensibles ⓘ
+        Mouvements en horaires nocturnes ⓘ
       </h2>
 
      <div id="nightSummary" class="night-summary"></div>
@@ -2093,7 +2093,7 @@ loadPCAET();
 
   /* ====== 5. Emissions par destination (Départs + Arrivées) ====== */
 
-/* Partie pour le calcul des horaires sensibles et horaire de nuit */
+/* Partie pour le calcul des horaires nocturnes et horaire de nuit */
 let departuresData = [];
 let arrivalsData = [];
 
@@ -2124,7 +2124,7 @@ function buildNightTables(){
     };
 
     // avant 6h ou après 22h
-    if(hour < 6 || hour > 22){
+    if(hour < 6 || hour >= 22){
       sensitiveFlights.push(row);
     }
 
@@ -2153,7 +2153,7 @@ function buildNightTables(){
     };
 
     // avant 6h ou après 22h
-    if(hour < 6 || hour > 22){
+    if(hour < 6 || hour >= 22){
       sensitiveFlights.push(row);
     }
 
@@ -2232,7 +2232,7 @@ document.getElementById("nightSummary").innerHTML = `
 
     <div class="night-card">
   <div class="night-number">${totalSensitive.toLocaleString('fr-FR')}</div>
-  <div class="night-label">Mouvements en horaires sensibles</div>
+  <div class="night-label">Mouvements en horaires nocturnes</div>
 </div>
 
 <div class="night-card">
