@@ -159,9 +159,9 @@
   <div class="container">
 
     <!-- ✅ Ajout d'un ID pour servir de référence de taille -->
-   <h2>Analyse des émissions de gaz à effet de serre en 2026</h2> 
    <div class="card card--normal" id="containerAnalyse2026">
-
+   <h2>Analyse des émissions de gaz à effet de serre en 2026</h2> 
+   
       <p>
         Ce site présente une analyse indépendante des émissions de gaz à effet de serre (GES)
         de l’aéroport de Paris-Beauvais (BVA) pour l'année 2026. Les données sont issues de sources publiques
@@ -203,8 +203,8 @@
   
     <!-- Container KPI mis en pleine largeur via la classe utilitaire -->
     <!-- Container KPI (mise en page "Souhaité") -->
-  <h2>🗝️ Indicateurs clés</h2>
    <div id="containerKPIs" class="card card--normal">
+   <h2>🗝️ Indicateurs clés</h2>
 
     <p>
 <strong>Les données montrent un déséquilibre majeur :</strong>
@@ -293,8 +293,9 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 
 </div>
 
- <h2>🔍 Ce que montrent ces résultats</h2>
-    <div class="card card--normal" id="mentions">
+<div class="card card--normal" id="mentions">
+   <h2>🔍 Ce que montrent ces résultats</h2>
+
  
     <p>
     Les résultats mettent en évidence un déséquilibre très marqué dans la répartition 
@@ -331,8 +332,8 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
    
   </div>
 
+<div class="card card--normal" id="mentions">
    <h2>📝 En résumé : les principaux enseignements</h2>
-    <div class="card card--normal" id="mentions">
  
   <ul>
     <br><strong>1️⃣ Les émissions de GES de l'activité aéroportuaire sont très majoritairement associées aux opérations aériennes.</strong>.
@@ -344,14 +345,12 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
   </div>
 
                  <!-- Corrélation entre trafic aérien & émissions de GES -->
- <!-- Titre -->
-<div class="card--narrow-header">
-    <h2 class="tooltip" data-tip="Correlation entre trafic aérien et émissions de GES">
-        📈 Corrélation entre trafic aérien & émissions de GES ⓘ
-    </h2>
-</div>
 <!-- Card -->
 <div class="card card--narrow">
+ <!-- Titre -->
+<h2 class="tooltip" data-tip="Correlation entre trafic aérien et émissions de GES">
+        📈 Corrélation entre trafic aérien & émissions de GES ⓘ
+    </h2>
 <!-- Graph -->
     <canvas id="chartMvtsVsGES"></canvas>
 <!-- Boutons export & reset zoom -->
@@ -380,14 +379,12 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
         </div>
    
                  <!-- Émissions journalières/hebdomadaires/mensuelles par scope --> 
- <!-- Titre -->
-    <div class="card--narrow-header">  
+<!-- Card -->
+    <div class="card card--narrow"> 
+<!-- Titre -->
     <h2 class="tooltip" data-tip="Émissions quotidiennes de GES réparties selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
         📈 Émissions journalières/hebdomadaires/mensuelles par scope ⓘ
       </h2>
-    </div>
-<!-- Card -->
-    <div class="card card--narrow">
 <!-- Graph -->
         <canvas id="chartDaily"></canvas>
 <!-- Boutons export & reset zoom -->
@@ -415,14 +412,13 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 
    
                  <!-- Total des émissions par scope depuis le 1er janvier 2026 -->
-<!-- Titre -->
-    <div class="card--narrow-header">
-    <h2 class="tooltip" data-tip="Total des émissions de GES depuis le 1er janvier selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
-        📈 Total des émissions par scope depuis le 1er janvier 2026 ⓘ
-      </h2>
-    </div>
+
 <!-- Card -->
     <div class="card card--narrow">
+<!-- Titre -->
+     <h2 class="tooltip" data-tip="Total des émissions de GES depuis le 1er janvier selon les différents scopes (1 & 2 : émissions directes & électricité aérooprt, 3 : émissions indirectes : aéronefs, transports terrestres passagers et employés )">
+        📈 Total des émissions par scope depuis le 1er janvier 2026 ⓘ
+      </h2>
 <!-- Graph -->
         <canvas id="chartCumul"></canvas>
 <!-- Boutons export & reset zoom -->
@@ -452,14 +448,12 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
     </div>
   
                  <!-- Émissions journalières/hebdomadaires/mensuelles par compagnie -->
-<!-- Titre -->
-    <div class="card--narrow-header">
-    <h2 class="tooltip" data-tip="Emissions des GES du scope 3 ''Aéronefs'' (APU, décollage-atterrissage, vol 1/2 croisière) générées par les différentes compagnies opérants sur l'aéroport">
-        📈 Émissions journalières/hebdomadaires/mensuelles par compagnie ⓘ 
-     </h2>
-    </div>
 <!-- Card -->
     <div class="card card--narrow">
+<!-- Titre -->
+     <h2 class="tooltip" data-tip="Emissions des GES du scope 3 ''Aéronefs'' (APU, décollage-atterrissage, vol 1/2 croisière) générées par les différentes compagnies opérants sur l'aéroport">
+        📈 Émissions journalières/hebdomadaires/mensuelles par compagnie ⓘ 
+     </h2>
 <!-- Graph -->
         <canvas id="chartAirlines"></canvas>
 <!-- Boutons export & reset zoom -->
@@ -487,14 +481,12 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
     </div>
 
                  <!-- Mouvements journaliers/hebdomadaires/mensuels par compagnie -->
+<!-- Card -->
+    <div class="card card--narrow">
 <!-- Titre -->
-    <div class="card--narrow-header">
     <h2 class="tooltip" data-tip="Nombre de mouvements (atterrissages et décollages) effectués chaque jour par compagnie">
         📈 Mouvements journaliers/hebdomadaires/mensuels par compagnie ⓘ
       </h2>
-    </div>
-<!-- Card -->
-    <div class="card card--narrow">
 <!-- Graph -->
         <canvas id="chartRotations"></canvas>
 <!-- Boutons export & reset zoom -->
@@ -521,14 +513,12 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
     </div>
 
                  <!-- Émissions et nombre de vols par destination depuis le 1er janvier -->
+<!-- Card -->
+    <div class="card card--narrow">
 <!-- Titre -->
-    <div class="card--narrow-header">
      <h2 class="tooltip" data-tip="Emissions de GES du scope ''Aéronefs'' et nombre de mouvements (atterrissages et décollages) selon la destination ou l'origine pour l'année 2026">
         📈 Émissions et nombre de vols par destination depuis le 1er janvier 2026 ⓘ
       </h2>
-    </div>
-<!-- Card -->
-    <div class="card card--narrow">
 <!-- Graph -->
         <canvas id="chartDestination"></canvas>
     <p style="font-size:0.75em;color:#777;margin-top:10px;">
@@ -554,14 +544,13 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 
 <!-- =======================   RENOUVELLEMENT DE LA FLOTTE AERIENNE - Mvts par type et génération d'avions   ======================= -->
 
-<div class="card--narrow-header">
+<!-- Card -->
+<div class="card card--narrow">
+<!-- Titre -->
   <h2 class="tooltip"
       data-tip="Répartition des mouvements aériens par génération et modèle d'appareil">
     📈 Évolution du renouvellement de la flotte aérienne ⓘ
   </h2>
-</div>
-
-<div class="card card--narrow">
 
   <!-- KPI -->
   <div class="fleet-kpi">
@@ -656,46 +645,41 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
 
 </div>
 
+ <div class="card card--normal">
     <h2 class="tooltip" data-tip="Liste détaillée des vols au départ avec distance et émissions estimées">
         📅 Vols au départ depuis le 1er janvier 2026 ⓘ
       </h2>
-      <div class="card card--normal">
        <div id="tableDepartures"></div>
       </div>
 
-    <h2 class="tooltip" data-tip="Liste détaillée des vols à l'arrivée avec distance et émissions estimées">
+ <div class="card card--normal"> 
+   <h2 class="tooltip" data-tip="Liste détaillée des vols à l'arrivée avec distance et émissions estimées">
         📅 Vols à l'arrivée depuis le 1er janvier 2026 ⓘ
       </h2>
-      <div class="card card--normal">
        <div id="tableArrivals"></div>
      </div>
 
-    <h2 class="tooltip" data-tip="Liste détaillée des vols ayant atterris ou décollés avant 6h et après 22h">
+<div class="card card--normal"> 
+   <h2 class="tooltip" data-tip="Liste détaillée des vols ayant atterris ou décollés avant 6h et après 22h">
         📅 Mouvements en horaires nocturnes 🛌 22h-6h ⓘ
       </h2>
-    <div class="card card--normal">
-
      <div id="nightSummary" class="night-summary"></div>
-     
      <div id="tableSensitiveFlights"></div>
     </div>
 
+<div class="card card--normal">
    <h2 class="tooltip" data-tip="Liste détaillée des vols ayant atterris ou décollés avant 5h et après 0h">
         📅 Mouvements en cœur de nuit 🌚 0h-5h ⓘ
       </h2>
-    <div class="card card--normal">
-
      <div id="coreNightSummary"></div>
-     
       <div id="tableCoreNightFlights"></div>
     </div>
-
    
   </div>
 
-    <h2>🛜 Ressources & Partage</h2>
- <div class="card card--normal"> 
- <p><strong>Partagez ce site :</strong></p>
+<div class="card card--normal">   
+  <h2>🛜 Ressources & Partage</h2>
+  <p><strong>Partagez ce site :</strong></p>
 
   <div class="share-buttons">
     <a class="share-btn linkedin" 
@@ -727,10 +711,10 @@ tandis que les émissions directement contrôlées par l’aéroport restent mar
     <br>• <a href="https://www.aeroportparisbeauvais.com/professionnels/developpement-durable/le-bulletin-de-lenvironnement" target="_blank">Bulletin de l'environnement de l'aéroport de Paris-Beauvais</a>
   </p>
 </div>
-  
-  
+
+ 
+<div class="card card--normal" id="mentions">
     <h2>📋 Mentions légales</h2>
-    <div class="card card--normal" id="mentions">
  
     <p>
       Ce site constitue une initiative citoyenne indépendante visant à informer le public 
