@@ -220,6 +220,13 @@
         <canvas id="kpiBreakdown"></canvas>
       </div>
       <div id="kpiBreakdownLegend" class="mini-legend"></div>
+      <div class="metric-body" style="margin-top:3px;">
+      <div class="chart-host" style="height:56px;">
+        <canvas id="kpiPuits"></canvas>
+    </div>
+</div>
+
+<div id="kpiPuitsLegend" class="mini-legend" style="margin-top:6px;"></div>
     </div>
   </div>
 
@@ -693,6 +700,25 @@ const COLORS_10 = [
     "#dfba2f"  // 2025 - doré (Ryanair)
 ];
 
+/* ===== RÉINITIALISATION DU ZOOM ===== */
+
+function resetZoomChart(chartId) {
+
+    const chart = Chart.getChart(chartId);
+
+    if (!chart) {
+        console.warn("Graphique introuvable :", chartId);
+        return;
+    }
+
+    if (typeof chart.resetZoom === "function") {
+        chart.resetZoom();
+    } else {
+        console.warn("Zoom non disponible pour :", chartId);
+    }
+
+}
+ 
 /* ===== ZOOM GRAPHIQUE ===== */
 Chart.register(ChartZoom);
 
@@ -1227,8 +1253,8 @@ document.addEventListener("DOMContentLoaded", () => {
          ***********************************************************/
         const d = new Date(latest[K_DATE]);
         const moisFR = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-        document.getElementById("kpi1-title").textContent =
-            `Émissions totales 2026 au ${moisFR}`;
+        document.getElementById("kpi1-year").textContent = d.getFullYear();
+        document.getElementById("kpi1-date-ddmois").textContent = moisFR;
 
         /***********************************************************
          * 4. KPI 2 — Gros total cumulé
