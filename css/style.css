@@ -916,3 +916,36 @@ header{ padding: clamp(14px, 3.5vw, 25px); }
         padding: 7px 10px;
     }
 }
+
+/* =====================================================
+   HARMONISATION DES BOUTONS DE PERIODE
+===================================================== */
+
+.btn-period {
+    padding: 8px 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+}
+
+.btn-period:hover {
+    background: #e2e8f0;
+}
+
+.btn-period.active {
+    background: #dbeafe;
+
+    border-color: #1f3c88;
+
+    color: #1f3c88;
+
+    font-weight: 600;
+}
